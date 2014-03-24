@@ -1,0 +1,3 @@
+After pulling the code, the only thing you need to do is `sh cmp.scr omnical` to compile the C++ code. You can also manually compile the code called omnical.cc with your favorite compiler, (need to include calibration_omni.h in the same directory).
+
+In order to test that everything is in place, run `python test.py`, the code should take less than 5 seconds, and the last line should print "TEST PASSED!", if everything is OK.
