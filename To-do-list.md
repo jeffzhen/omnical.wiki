@@ -1,4 +1,5 @@
 MAJOR CHANGE:
+
 1) Wrap the omnical.cc in a Cython way with efficient data passing, instead of the current hacky os.system() call.
 
 NEW METHOD:
