@@ -4,16 +4,23 @@ Omnical calibrates independently each set of visibilities at a single time and f
 
 **############omnichisq############**
 
+Dimensions: nTime x (3 + nFrequency), float32
+Content: At each time, the 3 + nFrequency entries are: (2) floats that should be packed into a double as Julian date, (1) number of frequencies, (nFrequency) chi^2 for each frequency.
 
 
 **############omnigain############**
 
+Dimensions: nTime x nAntenna x (4 + 2 * nFrequency), float32
+Content: At each time and each (good) antenna, the 4 + 2 * nFrequency entries are: (2) floats that should be packed into a double as Julian date, (1) antenna number, (1) number of frequencies, (nFrequency) real and imaginary parts (together as complex64) of complex gains. 
+
+
 **############omnifit############**
 
+Dimensions: nTime x nUniqueBaseline x (6 + 2 * nFrequency), float32
+Content: At each time and each (good) unique baseline, the 6 + 2 * nFrequency entries are: (2) floats that should be packed into a double as Julian date, (3) floats for the 3D vector of the unique baseline, (1) number of frequencies, (nFrequency) real and imaginary parts (together as complex64) of the best fit unique baseline visibility. 
 
+**############Outdated .omnical files############**
 
-
-Outdated .omnical files:
 omnical.cc saves the calibration parameters computed in a binary file with .omnical extension. Each .omnical file contains one polarization only. The binary file  contains 32 bit floating point numbers, with dimensions (nTime, nFrequency, 3 + 2 * nAntenna + 2 * nUBL), where nTime is the slowest varying dimension, and nAntenna and nUBL are specified in configuration file passed into omnical.cc.
 
 Along the 3+2nAntenna+2nUBL dimension, the numbers are:
