@@ -33,7 +33,7 @@ Along the 3+2nAntenna+2nUBL dimension, the numbers are:
 
 3 to (2+nAntenna): log10(Abs(g_i))
 
-(3+nAntenna) to (2+2nAntenna): arg(g_i) IN DEGREES
+(3+nAntenna) to (2+2nAntenna): arg(g_i) IN RADIANS
 
 (3+2nAntenna) to end: best fit visibility c_ij for each unique baseline specified in the input configuration file
 
