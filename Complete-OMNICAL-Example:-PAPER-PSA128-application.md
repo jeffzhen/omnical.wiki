@@ -8,7 +8,6 @@ To calibrate these UV files, you need to go through two major steps:
 1. Pick one UV file and run first_cal.py to obtain an initial calibration solution that is necessary for batch processing all UV files.
 2. Run omnical_PSA128.py on all UV files.
 
-
 **STEP 1) first_cal.py**
 
 **STEP 1a.** Pick your favorite data set that you think everything is working well, and run first_cal.py on it:
@@ -41,7 +40,12 @@ Now we'd like to have first_cal.py outputs files for use in batch processing. We
 
 The `-o` option specifies which folder to put the output files. `-t EXAMPLE` gives all the outputs a tag name "EXAMPLE", as we'll see soon. `--ba` list the bad antennas that you know are bad to start with to save the code some time/confusion. `--bu` list the bad unique baseline types that you decide to exclude by giving it example baseline pairs, and you can see 0.12 and 6.11 are both outputed in the last run.
 
-If you see a good histogram centered at < 0.05 rad with no outliers larger than 0.1 rad, you have successfully finished this step. The two output files that we need for the next step are `calpar_first_cal_EXAMPLE.p` and `redundantinfo_first_cal_EXAMPLE.bin`:
+If you see a good histogram centered at < 0.05 rad with no outliers larger than 0.1 rad, you have successfully finished this step. If not, go back to STEP 1b.
+
+The two output files that we need for the next step are `calpar_first_cal_EXAMPLE.p` and `redundantinfo_first_cal_EXAMPLE.bin`:
 ![fsc5](https://lh6.googleusercontent.com/cLznKEOsleInyBfxSYQv9r9ghMLnNAKya8T2E8TwSYso_v20szo80vqlcyspG8ZNIf3jvb8AS5M=w1896-h955)
 
 **STEP 2.**
+Now we are ready to run omnical_PSA128.py on all of out data files. Keep in mind that while omnical_PSA128.py accepts multiple UV files at once, it will attempt to load all files into memory before calibrating, so you should not input many UV files at once. For batch processing hundreds of files, you should write your own batch script to process all UV files. Here we show an example where we process the second file in our set `zen.2456620.64711.xx.uvcRRE`:
+
+![oc1](https://lh4.googleusercontent.com/Dd7NacqAshoqZR0vomY9sokUaGnv9NIq0jFmU1wU5t1JKLV5NtYudbhDMvKpqH_8CPBIGwRdYrU=w1896-h955)
