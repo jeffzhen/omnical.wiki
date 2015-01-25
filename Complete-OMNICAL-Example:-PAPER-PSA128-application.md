@@ -7,13 +7,17 @@ To calibrate these UV files, you need to go through two major steps:
 2. Run omnical_PSA128.py on all UV files.
 
 
-STEP 1) first_cal.py
+**STEP 1) first_cal.py**
 
-1a. Pick your favorite data set that you think everything is working well, and run first_cal.py on it:
+**1a.** Pick your favorite data set that you think everything is working well, and run first_cal.py on it:
 `first_cal.py /home/omniscope/data/PAPER/example/zen.2456620.64016.xx.uvcRRE -C psa6730_v000 -p xx --plot`
 
 -C psa6730_v000 tells the code to use the Calfile psa6730_v000.py that describes the PAPER array configuration; -p xx ask the code to do xx polarization only. --plot asks the code to plot useful things.
 
+![fsc1](https://lh6.googleusercontent.com/rjtEOBA_DfmL8gCE-XExDopOT1aSLkEBNEf8P4s6A_KK_FJqe6wHzkB31Gz2BZdemvDrOr4oJcE=w1896-h955)
 
+The first plot that pops up is the delay solution in blue and its linear fit in green. The antenna number and RMS error in radian are in the plot titles.
+
+![fsc2](https://lh3.googleusercontent.com/g2fjN-CWgJCaCnjFCza_sCaJmoxbt8OQCknyT6oLtdOdkhUE6Ej21ELavAvLhjJEaLF1UudOWTc=w1896-h955)
 
 -t gives all the outputs a tag name, as we'll see later.
