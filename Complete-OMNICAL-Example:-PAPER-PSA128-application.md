@@ -1,5 +1,7 @@
 01/25/2015 Omnical V.2.5.4
 
+**NOTE** If you have trouble viewing some of the screenshots on this page, right click the image and choose "Open image in new tab" or similar options to see full sized images.
+
 In this wiki page we'll walk through how to use OMNICAL on a fresh data set consists of UV files. For demonstration purpose, let's imagine we have a data epoch of two UV files to calibrate (usually you would have hundreds of them):
 ![ls](https://lh5.googleusercontent.com/DpL0QCngiER5f1bGP0dakh4IxD0HBgVstaeW7I_5H2Sdy6eF5cuWdK9T1Dr8V3TfTCt4UcIG_HU=w1896-h955)
 
@@ -10,7 +12,7 @@ To calibrate these UV files, you need to go through two major steps:
 
 **STEP 1) first_cal.py**
 
-**STEP 1a.** Pick your favorite data set that you think everything is working well, and run first_cal.py on it:
+**STEP 1a.** Pick your favorite data set that has the least number of working antennas and a clean spectrum, and run first_cal.py on it:
 `first_cal.py /home/omniscope/data/PAPER/example/zen.2456620.64016.xx.uvcRRE -C psa6730_v000 -p xx --plot`
 
 `-C psa6730_v000` tells the code to use the Calfile psa6730_v000.py that describes the PAPER array configuration (make sure it's in your PYTHONPATH); `-p xx` ask the code to do xx polarization only. `--plot` asks the code to plot useful things. Here's the command line output before the plots pop up:
@@ -49,3 +51,24 @@ The two output files that we need for the next step are `calpar_first_cal_EXAMPL
 Now we are ready to run omnical_PSA128.py on all of out data files. Keep in mind that while omnical_PSA128.py accepts multiple UV files at once, it will attempt to load all files into memory before calibrating, so you should not input many UV files at once. For batch processing hundreds of files, you should write your own batch script to process all UV files. Here we show an example where we process the second file in our set `zen.2456620.64711.xx.uvcRRE`:
 
 ![oc1](https://lh4.googleusercontent.com/Dd7NacqAshoqZR0vomY9sokUaGnv9NIq0jFmU1wU5t1JKLV5NtYudbhDMvKpqH_8CPBIGwRdYrU=w1896-h955)
+
+The first few options are the same as for first_cal.py. `-d` specifies the data tag that you want to give to this data set. `-i` and `-r` specifies the paths to the two output files from first_cal.py, .bin and .p respectively. `-u` means you would like to generate new UV files in addition to calibration results. 
+
+Typical outputs look like this:
+![oc2](https://lh4.googleusercontent.com/RfsRSCAuRjVpXRd3cRDjefIKeiaRT8rzokHf5dFII3aRhkl9S_zfk-Orfczd4NqAzJzDkwrJWBY=w1896-h955)
+
+And we now have 6 output files:
+![oc3](https://lh5.googleusercontent.com/WILAubxzi5mYMv0LBJctVF2oB5bfmHmaWxjEeEDM1ax8Lxuu2l6-2xpcQJ_z2Mzm_wB1FmqF9Fw=w1896-h955)
+
+The first file is the calibrated UV file, zen.2456620.64711.xx.uvcRREPSA128O. The post-fix is decided by the calibration tag "PSA128" (default, you can change it using `-t`), and a character 'O'. To check if calibratin is working, pick a clean time and frequency, say 5 and 130, run plot_omni.py:
+![op1](https://lh5.googleusercontent.com/28I2CFsfcI5tj4QAXfryqGvwOPtPT3P-je_0DvEF_dhwxOKkjyneeyRVRwVA4dwWoUkA9IUWXyU=w1896-h955)
+
+64711_PSA128_xx.diagtxt contains the diagnosis text telling us if any bad antennas are detected. Currently you need to manually grep all of the diagnosis texts and make sure no bad antennas are consistently present. Otherwiese you may want to start over from first_cal.py excluding that bad antenna. 
+
+64711_PSA128_xx.binfo is identical to the .bin file you inputed with `-i` option for record purpose.
+
+The .omnichisq, .omnigain, and .omnifit files are the major outputs of calibration solutions. You can use plot_omni.py to plot all of them. See the plotting wiki page for more details.
+
+**STEP 2. continued**
+*to do*
+`-t` specifies the tag name you would like to give this 
