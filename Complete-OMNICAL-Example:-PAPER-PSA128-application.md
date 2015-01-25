@@ -1,3 +1,5 @@
+01/25/2015 Omnical V.2.5.3
+
 In this wiki page we'll walk through how to use OMNICAL on a fresh data set consists of UV files. For demonstration purpose, let's imagine we have a data epoch of two UV files to calibrate (usually you would have hundreds of them):
 ![ls](https://lh5.googleusercontent.com/DpL0QCngiER5f1bGP0dakh4IxD0HBgVstaeW7I_5H2Sdy6eF5cuWdK9T1Dr8V3TfTCt4UcIG_HU=w1896-h955)
 
@@ -12,7 +14,7 @@ To calibrate these UV files, you need to go through two major steps:
 **STEP 1a.** Pick your favorite data set that you think everything is working well, and run first_cal.py on it:
 `first_cal.py /home/omniscope/data/PAPER/example/zen.2456620.64016.xx.uvcRRE -C psa6730_v000 -p xx --plot`
 
-`-C psa6730_v000` tells the code to use the Calfile psa6730_v000.py that describes the PAPER array configuration (make sure it's in your PYTHONPATH); `-p xx` ask the code to do xx polarization only. `--plot` asks the code to plot useful things.
+`-C psa6730_v000` tells the code to use the Calfile psa6730_v000.py that describes the PAPER array configuration (make sure it's in your PYTHONPATH); `-p xx` ask the code to do xx polarization only. `--plot` asks the code to plot useful things. Here's the command line output before the plots pop up:
 
 ![fsc1](https://lh6.googleusercontent.com/rjtEOBA_DfmL8gCE-XExDopOT1aSLkEBNEf8P4s6A_KK_FJqe6wHzkB31Gz2BZdemvDrOr4oJcE=w1896-h955)
 
@@ -30,5 +32,11 @@ The second plot is the histogram of the aforementioned RMS errors for all of the
 ![fsc4](https://lh5.googleusercontent.com/iu1Mh9tNWrvZan6FlSQO4nFD4cJYyUVI9U31ZwHC-KcVqz6Ly3P3ZNnMzU4w-Fk3vxs-qYlJujQ=w1896-h955)
 The bad antennas are automatically excluded, so all you need to do is to make sure nothing looks insane, say too many antennas are excluded. 
 
-The bad unique baselines 
--t gives all the outputs a tag name, as we'll see later.
+The bad unique baselines are the ones that are heavily affected by crosstalk, and one has the option to exclude them from OMNICAL to improve calibration quality. The software does not automatically exclude them, so you need to make your own call. The first vector is the [South, East, Up] vector describing the baseline type, and the following number is the 'badness' of the crosstalk. The last pair of numbers is an example baseline for this baseline type. For this example, let's say we decide we want to remove the two worst types: [ 4. -0.  0.] with pair 0.12 and [ 8. -0.  0.] with pair 6.11. Now we are ready to move to the final step.
+
+**STEP 1d.** 
+Now we'd like to have first_cal.py outputs files for use in batch processing. We run
+
+`first_cal.py /home/omniscope/data/PAPER/example/zen.2456620.64016.xx.uvcRRE -C psa6730_v000 -p xx --plot -o /home/omniscope/data/PAPER/example/ -t EXAMPLE --ba 2,10,15,16,22,26,27,28,31,33,34,38,42,43,46,47,50,53,58,64,72,84,85,91,97,105,107 --bu 0.12,6.11`
+
+The `-o` option specified which folder to put the output files. `-t EXAMPLE` gives all the outputs a tag name, as we'll see soon. `--ba` list the bad antennas that you know are bad to start with to save the code some time/confusion. `--bu` list the bad unique baseline types that you decide to exclude by giving it example baseline pairs, and you can see 0.12 and 6.11 are both outputed in the last run.
