@@ -1,4 +1,4 @@
-01/25/2015 Omnical V.2.5.3
+01/25/2015 Omnical V.2.5.4
 
 In this wiki page we'll walk through how to use OMNICAL on a fresh data set consists of UV files. For demonstration purpose, let's imagine we have a data epoch of two UV files to calibrate (usually you would have hundreds of them):
 ![ls](https://lh5.googleusercontent.com/DpL0QCngiER5f1bGP0dakh4IxD0HBgVstaeW7I_5H2Sdy6eF5cuWdK9T1Dr8V3TfTCt4UcIG_HU=w1896-h955)
@@ -22,7 +22,7 @@ The first plot that pops up is the delay solution in blue and its linear fit in 
 
 ![fsc2](https://lh3.googleusercontent.com/g2fjN-CWgJCaCnjFCza_sCaJmoxbt8OQCknyT6oLtdOdkhUE6Ej21ELavAvLhjJEaLF1UudOWTc=w1896-h955)
 
-The second plot is the histogram of the aforementioned RMS errors for all of the antennas. A good histogram should center  at < 0.05 rad with no outliers larger than 0.1 rad.
+The second plot is the histogram of the aforementioned RMS errors for all of the antennas. A good histogram should center at < 0.05 rad with no outliers larger than 0.1 rad.
 
 ![fsc3](https://lh3.googleusercontent.com/-lKqe85HolTRw9bl8s7aD-R5DoHJ84qX62OX1-9GZZRD3brRsxs0WwVcv8bMJ8Z7nKEDlAKtfPc=w1896-h955)
 
@@ -39,4 +39,9 @@ Now we'd like to have first_cal.py outputs files for use in batch processing. We
 
 `first_cal.py /home/omniscope/data/PAPER/example/zen.2456620.64016.xx.uvcRRE -C psa6730_v000 -p xx --plot -o /home/omniscope/data/PAPER/example/ -t EXAMPLE --ba 2,10,15,16,22,26,27,28,31,33,34,38,42,43,46,47,50,53,58,64,72,84,85,91,97,105,107 --bu 0.12,6.11`
 
-The `-o` option specified which folder to put the output files. `-t EXAMPLE` gives all the outputs a tag name, as we'll see soon. `--ba` list the bad antennas that you know are bad to start with to save the code some time/confusion. `--bu` list the bad unique baseline types that you decide to exclude by giving it example baseline pairs, and you can see 0.12 and 6.11 are both outputed in the last run.
+The `-o` option specifies which folder to put the output files. `-t EXAMPLE` gives all the outputs a tag name "EXAMPLE", as we'll see soon. `--ba` list the bad antennas that you know are bad to start with to save the code some time/confusion. `--bu` list the bad unique baseline types that you decide to exclude by giving it example baseline pairs, and you can see 0.12 and 6.11 are both outputed in the last run.
+
+If you see a good histogram centered at < 0.05 rad with no outliers larger than 0.1 rad, you have successfully finished this step. The two output files that we need for the next step are `calpar_first_cal_EXAMPLE.p` and `redundantinfo_first_cal_EXAMPLE.bin`:
+![fsc5](https://lh6.googleusercontent.com/cLznKEOsleInyBfxSYQv9r9ghMLnNAKya8T2E8TwSYso_v20szo80vqlcyspG8ZNIf3jvb8AS5M=w1896-h955)
+
+**STEP 2.**
