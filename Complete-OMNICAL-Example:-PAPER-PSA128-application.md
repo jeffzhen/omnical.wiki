@@ -4,7 +4,7 @@
 
 In this wiki page we'll walk through how to use OMNICAL on a fresh data set consists of UV files. For demonstration purpose, let's imagine we have a data epoch of two UV files to calibrate (usually you would have hundreds of them):
 
-![ls](https://ch3302files.storage.live.com/y2pKRhGPTeawCw3MgzucDfjX1re1Iynud-5dkKv0pMV_MExJm3Lwj1BuZsojT-VhHzkBWDTyt5c7AMDJcmHNg5PaALoOqxx399_S3-chNyWG3HVdyT6pUIpvMGEmdM989TuwHzbruGLMHyPGL0FggALBg/ls%20example.JPG?psid=1)
+![ls](https://drive.google.com/file/d/0B995HUVcBGKYTWZqMlR2Znp1SVk/view?usp=sharing)
 
 
 To calibrate these UV files, you need to go through two major steps:
