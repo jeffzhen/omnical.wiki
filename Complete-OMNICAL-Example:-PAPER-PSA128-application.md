@@ -19,7 +19,7 @@ To calibrate these UV files, you need to go through two major steps:
 
 `-C psa6730_v000` tells the code to use the Calfile psa6730_v000.py that describes the PAPER array configuration (make sure it's in your PYTHONPATH); `-p xx` ask the code to do xx polarization only. `--plot` asks the code to plot useful things. Here's the command line output before the plots pop up:
 
-![fsc1](https://drive.google.com/uc?id=0B995HUVcBGKYMGx5YnJUV2xVSEk)
+![fsc1](https://drive.google.com/uc?id=0B995HUVcBGKYTnZZbTlaclN3UEk)
 
 The first plot that pops up is the delay solution in blue and its linear fit in green. The antenna number and RMS error in radian are in the plot titles. Typical good errors should be less than 0.1 rad.
 
