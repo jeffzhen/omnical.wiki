@@ -64,14 +64,14 @@ Typical outputs look like this:
 And we now have 6 output files:
 ![oc3](https://drive.google.com/uc?id=0B995HUVcBGKYZUh6WlpncWtQb0k)
 
-The first file is the calibrated UV file, zen.2456620.64711.xx.uvcRREPSA128O. The post-fix is decided by the calibration tag "PSA128" (default, you can change it using `-t`), and a character 'O'. To check if calibratin is working, pick a clean time and frequency, say 5 and 130, run plot_omni.py:
+The first file is the calibrated UV file, zen.2456620.64711.xx.uvcRREPSA128O. The post-fix is decided by the calibration tag "PSA128" (default, you can change it using `-t`), and a character 'O'. To check if calibration is working, pick a clean time and frequency, say 5 and 130, run plot_omni.py:
 ![op1](https://drive.google.com/uc?id=0B995HUVcBGKYcC02N1JqY21wQUE)
 
 64711_PSA128_xx.diagtxt contains the diagnosis text telling us if any bad antennas are detected. Currently you need to manually grep all of the diagnosis texts and make sure no bad antennas are consistently present. Otherwiese you may want to start over from first_cal.py excluding that bad antenna. 
 
 64711_PSA128_xx.binfo is identical to the .bin file you inputed with `-i` option for record purpose.
 
-The .omnichisq, .omnigain, and .omnifit files are the major outputs of calibration solutions. You can use plot_omni.py to plot all of them. See the plotting wiki page for more details.
+The .omnichisq, .omnigain, and .omnifit files are the major outputs of calibration solutions. You can use plot_omni.py to plot all of them. See [the OMNICAL products wiki page](https://github.com/jeffzhen/omnical/wiki/Calibration-products) and [the plotting wiki page](https://github.com/jeffzhen/omnical/wiki/Plotting-with-plot_omni.py) for more details.
 
 **STEP 2. continued**
 If you are going to run OMNICAL many times on a data set, there are a few options that can help you save some time. Because OMNICAL does not directly interact with UV files under the hood, it always parses the UV files into memory first. Thus you can save time by supplying a `--datapth` option, which asks the code to save the parsed UV file into that location. If you ever want to calibrate that data again with a different set of parameters, you can supply the `-k` option which tells the code to skip parsing UV files and look for the stored data file in `--datapth` instead.
