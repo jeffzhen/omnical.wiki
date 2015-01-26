@@ -49,6 +49,8 @@ If you see a good histogram centered at < 0.05 rad with no outliers larger than 
 The two output files that we need for the next step are `calpar_first_cal_EXAMPLE.p` and `redundantinfo_first_cal_EXAMPLE.bin`:
 ![fsc5](https://drive.google.com/uc?id=0B995HUVcBGKYNjk4ckZWMXFLdDA)
 
+**You only need to run first_cal.py once on just one of your hundreds of UV files. Its output is good for running omnical_PSA128.py on all UV files. You don't need to re-run first_cal.py unless there are additional bad antennas or you believe the calibration solutions have changed significantly (due to power restart etc.)**
+
 **STEP 2.**
 Now we are ready to run omnical_PSA128.py on all of out data files. Keep in mind that while omnical_PSA128.py accepts multiple UV files at once, it will attempt to load all files into memory before calibrating, so you should not input many UV files at once. For batch processing hundreds of files, you should write your own batch script to process all UV files. Here we show an example where we process the second file in our set `zen.2456620.64711.xx.uvcRRE`:
 
@@ -72,5 +74,8 @@ The first file is the calibrated UV file, zen.2456620.64711.xx.uvcRREPSA128O. Th
 The .omnichisq, .omnigain, and .omnifit files are the major outputs of calibration solutions. You can use plot_omni.py to plot all of them. See the plotting wiki page for more details.
 
 **STEP 2. continued**
-*to do*
-`-t` specifies the tag name you would like to give this 
+If you are going to run OMNICAL many times on a data set, there are a few options that can help you save some time. Because OMNICAL does not directly interact with UV files under the hood, it always parses the UV files into memory first. Thus you can save time by supplying a `--datapth` option, which asks the code to save the parsed UV file into that location. If you ever want to calibrate that data again with a different set of parameters, you can supply the `-k` option which tells the code to skip parsing UV files and look for the stored data file in `--datapth` instead.
+
+Also, if you run multiple calibrations on the same data set, use `-t` to specify the tag name you would like to give each calibration, such as "first_pass" or "remove_crosstalk".
+
+Finally, I do not recommend using the `--add` and `--nadd` options for crosstalk removal. I think this functionality need more work, and if you really want to use it proceed at your own discretion. 
