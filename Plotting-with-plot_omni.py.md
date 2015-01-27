@@ -1,5 +1,5 @@
 OMNICAL V2.5.7 01/26/2015
-**WORK IN PROGRESS**
+
 **NOTE** Make sure to check out the options common to all plot types at the end. Explanations for what these file types are can be found on [the calibration product wiki page](https://github.com/jeffzhen/omnical/wiki/Calibration-products).
 
 **Plot chi^2 in .omnichisq**
