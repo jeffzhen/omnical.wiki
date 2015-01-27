@@ -4,17 +4,23 @@ Omnical calibrates independently each set of visibilities at a single time and f
 
 **############omnichisq############**
 
+chi^2 is the sum of errors from the OMNICAL fitting. It is sum of squares of (model - data) on all visibilities in a single time and frequency snapshot.
+
 Dimensions: nTime x (3 + nFrequency), float32
 Content: At each time, the 3 + nFrequency entries are: (2) floats that should be packed into a double as Julian date, (1) number of frequencies, (nFrequency) chi^2 for each frequency.
 
 
 **############omnigain############**
 
+These are the complex gains for each antenna solved by OMNICAL. There's one complex gain for each antenna at each time and frequency snapshot.
+
 Dimensions: nTime x nAntenna x (4 + 2 * nFrequency), float32
 Content: At each time and each (good) antenna, the 4 + 2 * nFrequency entries are: (2) floats that should be packed into a double as Julian date, (1) antenna number, (1) number of frequencies, (nFrequency) real and imaginary parts (together as complex64) of complex gains. 
 
 
 **############omnifit############**
+
+These are the complex visibilities for each unique baseline type solved by OMNICAL. There's one complex visibility for each unique baseline type at each time and frequency snapshot.
 
 Dimensions: nTime x nUniqueBaseline x (6 + 2 * nFrequency), float32
 Content: At each time and each (good) unique baseline, the 6 + 2 * nFrequency entries are: (2) floats that should be packed into a double as Julian date, (3) floats for the 3D vector of the unique baseline, (1) number of frequencies, (nFrequency) real and imaginary parts (together as complex64) of the best fit unique baseline visibility. 
