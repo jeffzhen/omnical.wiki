@@ -51,6 +51,8 @@ The two output files that we need for the next step are `calpar_first_cal_EXAMPL
 
 **You only need to run first_cal.py once on just one of your hundreds of UV files. Its output is good for running omnical_PSA128.py on all UV files. You don't need to re-run first_cal.py unless there are additional bad antennas or you believe the calibration solutions have changed significantly (due to power restart etc.)**
 
+**If you need to use a Calfile to apply the solutions of first_cal.py, use --ampdelay for first_cal to have command line print-outs. If you do use Calfile to apply these delay solutions, make sure not to use the `-r` option in omnical_PSA128.py.**
+
 **STEP 2.**
 Now we are ready to run omnical_PSA128.py on all of out data files. Keep in mind that while omnical_PSA128.py accepts multiple UV files at once, it will attempt to load all files into memory before calibrating, so you should not input many UV files at once. For batch processing hundreds of files, you should write your own batch script to process all UV files. Here we show an example where we process the second file in our set `zen.2456620.64711.xx.uvcRRE`:
 
