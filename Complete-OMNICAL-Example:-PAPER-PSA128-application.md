@@ -1,4 +1,4 @@
-01/25/2015 Omnical V.2.5.4
+01/27/2015 Omnical V.2.5.7
 
 **NOTE** If you have trouble viewing some of the screenshots on this page, right click the image and choose "Open image in new tab" or similar options to see full sized images.
 
